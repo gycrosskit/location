@@ -1,17 +1,15 @@
 # @gycrosskit/location-native
 
-> 当前版本 `1.0.2`：Maven/JitPack、Git Pod `native-1.0.2`与私有 OHPM 已发布。Maven/Git Pod 消费编译及私 OHPM 的精确安装、锁文件和字节校验已通过；设备行为见验证范围。
-
-本模块 `1.0.3` 为本次发布候选，HarmonyOS 定位实现未变，发布与精确消费另行验收。
+> 本文对应 `2.0.0`，发布及精确渠道消费以对应发行回执为准。
 
 下列命令使用私有 OHPM，须核验精确版本是否可安装。
 
-前台单次定位，支持超时、精度/时效过滤及取消。当前 HAR target/compatible SDK 为 HarmonyOS API 22。
+前台单次定位，支持超时、缓存时效和取消。当前 HAR target/compatible SDK 为 HarmonyOS API 22。
 
 先使用调用方现有的私仓只读 scope 配置，再安装精确版本：
 
 ```sh
-ohpm install @gycrosskit/location-native@1.0.3
+ohpm install @gycrosskit/location-native@2.0.0
 ```
 
 ```typescript
@@ -23,7 +21,11 @@ const result = await request.result;
 request.cancel();
 ```
 
-宿主提前声明/申请 APPROXIMATELY_LOCATION，精确定位另加 LOCATION。结果状态为 available/permission_missing/service_disabled/timed_out/unavailable/cancelled；仅内存缓存，每次检查授权和服务；`useCachedLocation` 默认开启缓存，设为 `false` 时跳过实例及系统缓存；缓存须符合 `maxAgeMillis` 和精度，新监听回调检查坐标、精度及非负、非未来时间戳，不受缓存年龄限制。不提供后台定位、坐标转换、地址查询。原生导出 GycLocationModule，配合独立 Maven location-kuikly；Maven 不自动携带 HAR。
+宿主提前声明和申请 APPROXIMATELY_LOCATION，精确定位另加 LOCATION。每次检查授权和服务，结果状态为 available/permission_missing/service_disabled/timed_out/unavailable/cancelled。
+
+`maxAgeMillis` 默认 300000 毫秒。设为 0 时跳过实例和系统缓存，直接监听系统更新。使用正值时，缓存须有合法坐标，时间戳须非负且不晚于当前时间，年龄不得超过该值。旧参数 `useCachedLocation=false` 等效于 `maxAgeMillis=0`。实时回调只检查坐标范围并保留系统的精度和时间戳。旧参数 `maxAccuracyMeters` 仍校验入参，结果使用系统返回的精度。
+
+本模块提供前台坐标，不包含后台定位、坐标转换或地址查询。原生导出 GycLocationModule，配合独立 Maven location-kuikly 使用。Maven 不自动携带 HAR。
 
 [完整接入指南](https://github.com/gycrosskit/location/blob/main/docs/接入指南.md) · [开发与验证](https://github.com/gycrosskit/location/blob/main/docs/开发与验证.md) · [版本](https://github.com/gycrosskit/location/releases) · [问题反馈](https://github.com/gycrosskit/location/issues)。
 

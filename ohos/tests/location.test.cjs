@@ -26,12 +26,20 @@ vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.Modu
   granted = true; enabled = false;
   assert.equal((await new LocationClient().currentLocation().result).status, 'service_disabled');
   enabled = true;
-  systemCache = {latitude: 30, longitude: 120, accuracy: 20, timeStamp: Date.now()};
-  assert.equal((await new LocationClient().currentLocation().result).status, 'available');
+  const now = Date.now();
+  systemCache = {latitude: 30, longitude: 120, accuracy: 1500, timeStamp: now};
+  const cachedClient = new LocationClient();
+  const fromSystem = await cachedClient.currentLocation().result;
+  assert.equal(fromSystem.status, 'available');
+  assert.equal(fromSystem.fix.accuracyMeters, 1500, 'cache preserves lower-accuracy coordinates');
+  assert.equal(fromSystem.fix.timestampMillis, now);
+  assert.equal((await cachedClient.currentLocation().result).fix.accuracyMeters, 1500);
   assert.equal(cacheReads, 1, 'a new client reads the system cache after permission/service checks');
   assert.equal(listener, undefined, 'acceptable system cache does not start a listener');
   for (const fix of [
-    {...systemCache, timeStamp: Date.now() - 400000}, {...systemCache, accuracy: 501},
+    {...systemCache, timeStamp: now - 400000}, {...systemCache, timeStamp: now + 10000},
+    {...systemCache, timeStamp: -1}, {...systemCache, timeStamp: NaN}, {...systemCache, timeStamp: Infinity},
+    {...systemCache, longitude: 181},
   ]) {
     systemCache = fix;
     const waiting = new LocationClient().currentLocation(), late = listener;
@@ -51,11 +59,17 @@ vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.Modu
   const options = new LocationOptions(); options.timeoutMillis = 10;
   assert.equal((await client.currentLocation(options).result).status, 'timed_out'); assert.equal(removes, 2);
   const pending = client.currentLocation();
-  listener({latitude: 30, longitude: 120, accuracy: 501, timeStamp: Date.now()});
+  listener({latitude: 91, longitude: 120, accuracy: 20, timeStamp: now});
   assert.equal(removes, 2);
-  listener({latitude: 30, longitude: 120, accuracy: 20, timeStamp: Date.now()});
-  assert.equal((await pending.result).status, 'available'); assert.equal(removes, 3);
-  assert.equal((await client.currentLocation().result).status, 'available'); assert.equal(removes, 3);
+  listener({latitude: 30, longitude: 120, accuracy: NaN, timeStamp: now + 10000});
+  const live = await pending.result;
+  assert.equal(live.status, 'available');
+  assert.equal(live.fix.accuracyMeters, NaN);
+  assert.equal(live.fix.timestampMillis, now + 10000);
+  assert.equal(removes, 3);
+  const afterFuture = client.currentLocation();
+  afterFuture.cancel();
+  assert.equal((await afterFuture.result).status, 'cancelled', 'the same future fix cannot be reused as cache');
   const freshOptions = new LocationOptions(); freshOptions.maxAgeMillis = 1000;
   systemCache = {latitude: 30, longitude: 120, accuracy: 20, timeStamp: Date.now() - 3644};
   const freshClient = new LocationClient();
@@ -66,11 +80,14 @@ vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.Modu
   again.cancel();
   assert.equal((await again.result).status, 'cancelled', 'old instance and system caches are not reused');
   systemCache = {latitude: 30, longitude: 120, accuracy: 20, timeStamp: Date.now()};
-  const noCache = new LocationOptions(); noCache.useCachedLocation = false;
   const readsBefore = cacheReads;
-  for (let i = 0; i < 2; i++) {
-    const request = freshClient.currentLocation(noCache);
-    listener({latitude: 30, longitude: 120, accuracy: 20, timeStamp: Date.now()});
+  const zeroAge = new LocationOptions(); zeroAge.maxAgeMillis = 0;
+  const legacyNoCache = new LocationOptions(); legacyNoCache.useCachedLocation = false;
+  for (const uncached of [zeroAge, legacyNoCache]) {
+    const priorListener = listener;
+    const request = cachedClient.currentLocation(uncached);
+    assert.notEqual(listener, priorListener, 'uncached requests install a new listener even with a warm instance cache');
+    listener({latitude: 30, longitude: 120, accuracy: 20, timeStamp: now});
     assert.equal((await request.result).status, 'available');
   }
   assert.equal(cacheReads, readsBefore, 'uncached requests each listen without reading system cache');
@@ -85,7 +102,7 @@ vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.Modu
   oldListener({latitude: 30, longitude: 120, accuracy: 1, timeStamp: Date.now()});
   const beforeReplacement = removes;
   listener({latitude: Infinity, longitude: 120, accuracy: 1, timeStamp: Date.now()});
-  listener({latitude: 30, longitude: 120, accuracy: 1, timeStamp: Date.now() + 10000});
+  listener({latitude: 30, longitude: NaN, accuracy: 1, timeStamp: Date.now()});
   assert.equal(removes, beforeReplacement);
   replacement.cancel();
   assert.equal((await replacement.result).status, 'cancelled');
@@ -96,10 +113,13 @@ vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.Modu
     assert.throws(() => client.currentLocation(bad), /Invalid location options/);
   }
   const ancientOptions = new LocationOptions(); ancientOptions.maxAgeMillis = Number.MAX_SAFE_INTEGER;
-  const ancient = new LocationClient().currentLocation(ancientOptions), beforeAncient = removes;
-  listener({latitude: 30, longitude: 120, accuracy: 1, timeStamp: -1});
-  assert.equal(removes, beforeAncient, 'negative Unix timestamp cannot become valid through a large cache budget');
-  ancient.cancel(); assert.equal((await ancient.result).status, 'cancelled');
+  const ancientClient = new LocationClient();
+  const ancient = ancientClient.currentLocation(ancientOptions);
+  listener({latitude: 30, longitude: 120, accuracy: -1, timeStamp: -1});
+  assert.equal((await ancient.result).fix.timestampMillis, -1, 'live fixes preserve a negative system timestamp');
+  const afterAncient = ancientClient.currentLocation(ancientOptions);
+  afterAncient.cancel();
+  assert.equal((await afterAncient.result).status, 'cancelled', 'negative timestamps cannot be reused with a large cache budget');
   const revoked = new LocationClient().currentLocation(options);
   granted = false;
   assert.equal((await revoked.result).status, 'permission_missing', 'timeout rechecks revoked permission');

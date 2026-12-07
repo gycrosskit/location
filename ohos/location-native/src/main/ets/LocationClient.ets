@@ -6,23 +6,23 @@ import { BusinessError } from '@kit.BasicServicesKit';
 export class LocationOptions {
   /** 等待期限，毫秒，安全整数 1..2147483647，默认 12000。 */
   timeoutMillis: number = 12000;
-  /** 缓存最大年龄，毫秒，非负安全整数，默认 300000。 */
+  /** 缓存最大年龄，毫秒，非负安全整数，默认 300000；0 时直接监听系统更新。 */
   maxAgeMillis: number = 300000;
-  /** 最大水平误差半径，米，有限且非负，默认 500。 */
+  /** 兼容旧调用，有限且非负，默认 500；结果保留系统精度。 */
   maxAccuracyMeters: number = 500;
-  /** 是否复用符合条件的缓存；false 时每次监听系统更新。 */
+  /** 兼容旧调用，false 等效于 maxAgeMillis 为 0。 */
   useCachedLocation: boolean = true;
 
   acceptsUpdate(fix: LocationFix): boolean {
-    const age = Date.now() - fix.timestampMillis;
     return Number.isFinite(fix.latitude) && fix.latitude >= -90 && fix.latitude <= 90 &&
-      Number.isFinite(fix.longitude) && fix.longitude >= -180 && fix.longitude <= 180 &&
-      Number.isFinite(fix.accuracyMeters) && fix.accuracyMeters >= 0 && fix.accuracyMeters <= this.maxAccuracyMeters &&
-      fix.timestampMillis >= 0 && Number.isFinite(age) && age >= 0;
+      Number.isFinite(fix.longitude) && fix.longitude >= -180 && fix.longitude <= 180;
   }
 
   accepts(fix: LocationFix): boolean {
-    return this.acceptsUpdate(fix) && Date.now() - fix.timestampMillis <= this.maxAgeMillis;
+    const timestamp = fix.timestampMillis;
+    const age = Date.now() - timestamp;
+    return this.useCachedLocation && this.maxAgeMillis > 0 && this.acceptsUpdate(fix) &&
+      Number.isFinite(timestamp) && timestamp >= 0 && age >= 0 && age <= this.maxAgeMillis;
   }
 }
 /** 系统原始读数，不做坐标系转换或地理编码。 */
@@ -31,9 +31,9 @@ export interface LocationFix {
   latitude: number;
   /** 经度，角度，-180..180。 */
   longitude: number;
-  /** 水平误差半径，米，有限且非负。 */
+  /** 系统返回的水平误差半径，米。 */
   accuracyMeters: number;
-  /** 定位时间，Unix epoch 毫秒；未来读数拒绝。 */
+  /** 系统返回的定位时间，Unix epoch 毫秒。 */
   timestampMillis: number;
 }
 /** 单次定位终态；cancelled 表示宿主取消，不代表 SDK 失败。 */
@@ -58,7 +58,7 @@ export class LocationClient {
 
   /**
    * UIAbility 主线程调用；先读权限/服务，再复用合格缓存或监听新读数。
-   * @param options 毫秒/米阈值，默认 LocationOptions；无效输入在启动监听前抛错。
+   * @param options 等待期限、缓存年龄及兼容选项，默认 LocationOptions；无效输入在启动监听前抛错。
    * @returns 宿主负责在离开页面时取消的独占请求。
    */
   currentLocation(options: LocationOptions = new LocationOptions()): LocationRequest {
@@ -98,7 +98,7 @@ export class LocationClient {
           finish({ status: 'permission_missing' }); return;
         }
         if (!geoLocationManager.isLocationEnabled()) { finish({ status: 'service_disabled' }); return; }
-        if (options.useCachedLocation) {
+        if (options.useCachedLocation && options.maxAgeMillis > 0) {
           const cached = this.cached;
           if (cached !== undefined && options.accepts(cached)) { finish({ status: 'available', fix: cached }); return; }
           try {

@@ -59,27 +59,31 @@ class AndroidLocationProviderTest {
         assertTrue(manager.getLocationUpdateListeners().isEmpty())
     }
 
-    @Test fun coarseGpsOnlyFiltersCacheAndNewFixesByAccuracyAndTime() = runTest {
+    @Test fun expiredCacheTriggersUpdatesAndOnlyInvalidCoordinatesAreDropped() = runTest {
         manager.setLastKnownLocation(LocationManager.GPS_PROVIDER, fix(timestamp = System.currentTimeMillis() - 1_001))
         val result = async { client.currentLocation(options()) }
         runCurrent()
         assertFalse(result.isCompleted)
-        for (location in listOf(
-            fix(accuracyMeters = 5_000f),
-            fix(timestamp = -1),
-            fix().apply { latitude = 91.0 },
-            fix(timestamp = System.currentTimeMillis() + 10_000),
-        )) {
-            manager.simulateLocation(location)
-            shadowOf(Looper.getMainLooper()).idle()
-            runCurrent()
-            assertFalse(result.isCompleted)
-        }
-        val accepted = fix(timestamp = System.currentTimeMillis() - 3_644)
+        manager.simulateLocation(fix().apply { latitude = 91.0 })
+        shadowOf(Looper.getMainLooper()).idle()
+        runCurrent()
+        assertFalse(result.isCompleted)
+        val accepted = fix(accuracyMeters = 5_000f, timestamp = System.currentTimeMillis() + 10_000)
         manager.simulateLocation(accepted)
         shadowOf(Looper.getMainLooper()).idle()
         runCurrent()
         assertEquals(LocationResult.Available(accepted.toFix()), result.await())
+        assertTrue(manager.getLocationUpdateListeners().isEmpty())
+    }
+
+    @Test fun acceptsMostRecentCacheEvenWhenOlderProviderReportedBetterAccuracy() = runTest {
+        manager.setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
+        val current = System.currentTimeMillis()
+        val older = fix(accuracyMeters = 1f, timestamp = current - 500)
+        val latest = fix(accuracyMeters = 5_000f, timestamp = current)
+        manager.setLastKnownLocation(LocationManager.NETWORK_PROVIDER, older)
+        manager.setLastKnownLocation(LocationManager.GPS_PROVIDER, latest)
+        assertEquals(LocationResult.Available(latest.toFix()), client.currentLocation(options()))
         assertTrue(manager.getLocationUpdateListeners().isEmpty())
     }
 
@@ -138,10 +142,10 @@ class AndroidLocationProviderTest {
         assertTrue(manager.getLocationUpdateListeners().isEmpty())
     }
 
-    @Test fun bypassCacheRequestsSystemForEveryCallAndCleansListeners() = runTest {
+    @Test fun zeroCacheAgeRequestsSystemForEveryCallAndCleansListeners() = runTest {
         manager.setLastKnownLocation(LocationManager.GPS_PROVIDER, fix())
         repeat(2) {
-            val result = async { client.currentLocation(options().copy(useCachedLocation = false)) }
+            val result = async { client.currentLocation(options().copy(maxAgeMillis = 0)) }
             runCurrent()
             assertFalse(result.isCompleted)
             assertTrue(manager.getLocationUpdateListeners().isNotEmpty())

@@ -38,16 +38,19 @@ class AndroidLocationClient(context: Context) : LocationClient {
                     context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED }
             val enabled = providers.filter { service.isProviderEnabled(it) }
             if (enabled.isEmpty()) return@withContext LocationResult.Unavailable
-            if (options.useCachedLocation) enabled.mapNotNull { service.getLastKnownLocation(it) }.map { it.toFix() }
-                .filter { options.accepts(it, System.currentTimeMillis()) }
-                .minByOrNull { it.accuracyMeters }?.let { return@withContext LocationResult.Available(it) }
+            if (options.cacheMaxAgeMillis > 0) {
+                val now = System.currentTimeMillis()
+                enabled.mapNotNull { service.getLastKnownLocation(it)?.toFix() }
+                    .filter { options.accepts(it, now) }
+                    .maxByOrNull { it.timestampMillis }?.let { return@withContext LocationResult.Available(it) }
+            }
 
             withTimeoutOrNull(options.timeoutMillis) {
                 suspendCancellableCoroutine<LocationResult> { pending ->
                     val listener = object : LocationListener {
                         override fun onLocationChanged(location: Location) {
                             val fix = location.toFix()
-                            if (options.acceptsUpdate(fix, System.currentTimeMillis()) && pending.isActive) {
+                            if (options.acceptsUpdate(fix) && pending.isActive) {
                                 pending.resume(LocationResult.Available(fix))
                             }
                         }

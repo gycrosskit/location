@@ -91,4 +91,20 @@ class LocationModuleHandlerTest {
         handler.dispose()
     }
 
+    @Test fun `cache age alone configures realtime and missing accuracy preserves coordinates`() = runTest {
+        val client = Client()
+        val handler = LocationModuleHandler(client)
+        val replies = mutableListOf<String>()
+        handler.call("currentLocation", """{"requestId":1,"timeoutMillis":12000,"maxAgeMillis":0}""", replies::add)
+        runCurrent()
+        assertEquals(0L, client.options.single().cacheMaxAgeMillis)
+        client.waits.single().complete(LocationResult.Available(LocationFix(30.0, 120.0, Double.NaN, -1)))
+        runCurrent()
+        val response = JSONObject(replies.single())
+        assertEquals("available", response.optString("status"))
+        assertEquals(30.0, response.optDouble("latitude", Double.NaN))
+        assertNull(response.opt("accuracy"))
+        handler.dispose()
+    }
+
 }

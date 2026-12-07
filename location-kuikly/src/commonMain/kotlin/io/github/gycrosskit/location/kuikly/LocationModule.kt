@@ -14,8 +14,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /**
  * 每个 Page 一个实例，在页面协程上下文调用及销毁；串行定位，取消时停止对应原生请求。
@@ -30,7 +28,6 @@ class LocationModule(private val bridgeTimeoutMillis: Long = 12_000L) : Module()
     init { require(bridgeTimeoutMillis > 0) }
     override fun moduleName(): String = NAME
 
-    @OptIn(ExperimentalTime::class)
     override suspend fun currentLocation(options: LocationOptions): LocationResult = mutex.withLock {
         check(!disposed) { "LocationModule is disposed" }
         val requestId = ++nextRequestId
@@ -38,9 +35,10 @@ class LocationModule(private val bridgeTimeoutMillis: Long = 12_000L) : Module()
         val args = JSONObject().apply {
             put("requestId", requestId)
             put("timeoutMillis", options.timeoutMillis)
-            put("maxAgeMillis", options.maxAgeMillis)
+            put("maxAgeMillis", options.cacheMaxAgeMillis)
             put("maxAccuracyMeters", options.maxAccuracyMeters)
-            put("useCachedLocation", options.useCachedLocation)
+            // 旧版原生模块仍通过这个字段跳过缓存。
+            put("useCachedLocation", options.cacheMaxAgeMillis > 0)
         }
         val response = try {
             // 原生按请求 deadline 结算，桥接留回执余量；保留旧参数作为 watchdog 最短等待。
@@ -61,9 +59,9 @@ class LocationModule(private val bridgeTimeoutMillis: Long = 12_000L) : Module()
             "timed_out" -> LocationResult.TimedOut
             "available" -> {
                 val fix = LocationFix(response.optDouble("latitude", Double.NaN),
-                    response.optDouble("longitude", Double.NaN), response.optDouble("accuracy", Double.NaN),
+                    response.optDouble("longitude", Double.NaN), response.optDouble("accuracy", -1.0),
                     response.optLong("timestampMillis", -1L))
-                if (options.acceptsUpdate(fix, Clock.System.now().toEpochMilliseconds())) LocationResult.Available(fix)
+                if (options.acceptsUpdate(fix)) LocationResult.Available(fix)
                 else LocationResult.Unavailable
             }
             else -> LocationResult.Unavailable

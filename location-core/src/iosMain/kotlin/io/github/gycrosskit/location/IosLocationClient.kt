@@ -23,7 +23,7 @@ class IosLocationClient : LocationClient {
             return@withContext LocationResult.PermissionMissing
         }
         if (!CLLocationManager.locationServicesEnabled()) return@withContext LocationResult.ServiceDisabled
-        if (options.useCachedLocation) manager.location?.toFix()?.takeIf { options.accepts(it, now()) }?.let {
+        if (options.cacheMaxAgeMillis > 0) manager.location?.toFix()?.takeIf { options.accepts(it, now()) }?.let {
             return@withContext LocationResult.Available(it)
         }
         // 每次请求独占 manager/delegate，取消后的迟到回调不会恢复下一次请求。
@@ -35,7 +35,9 @@ class IosLocationClient : LocationClient {
                     delegate = Delegate(
                         onLocation = { location ->
                             val fix = location.toFix()
-                            if (options.acceptsUpdate(fix, now()) && pending.isActive) pending.resume(LocationResult.Available(fix))
+                            if (fix != null && options.acceptsUpdate(fix) && pending.isActive) {
+                                pending.resume(LocationResult.Available(fix))
+                            }
                         },
                         onFailure = { error ->
                             val failure = locationFailure(manager.authorizationStatus,
@@ -59,8 +61,12 @@ class IosLocationClient : LocationClient {
     }
 
     private fun now() = (NSDate().timeIntervalSince1970 * 1000).toLong()
-    private fun CLLocation.toFix() = coordinate.useContents {
-        LocationFix(latitude, longitude, horizontalAccuracy, (timestamp.timeIntervalSince1970 * 1000).toLong())
+    private fun CLLocation.toFix(): LocationFix? {
+        // Core Location 用负精度标记经纬度无效。
+        if (horizontalAccuracy < 0) return null
+        return coordinate.useContents {
+            LocationFix(latitude, longitude, horizontalAccuracy, (timestamp.timeIntervalSince1970 * 1000).toLong())
+        }
     }
     private class Delegate(val onLocation: (CLLocation) -> Unit, val onFailure: (NSError?) -> Unit) : NSObject(), CLLocationManagerDelegateProtocol {
         override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {

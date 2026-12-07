@@ -12,7 +12,7 @@ class DesiredAccuracyTest {
         assertEquals(500.0, desiredAccuracy(500.0, CLAccuracyAuthorization.CLAccuracyAuthorizationFullAccuracy))
         assertEquals(1.0, desiredAccuracy(0.0, CLAccuracyAuthorization.CLAccuracyAuthorizationFullAccuracy))
         val options = LocationOptions(maxAccuracyMeters = Double.MAX_VALUE, useCachedLocation = false)
-        assertTrue(options.acceptsUpdate(LocationFix(0.0, 0.0, 20_000.0, 1_000), 1_000))
+        assertTrue(options.acceptsUpdate(LocationFix(0.0, 0.0, 20_000.0, 1_000)))
     }
 
     @Test fun reducedAuthorizationUsesTheSystemReducedAccuracy() {

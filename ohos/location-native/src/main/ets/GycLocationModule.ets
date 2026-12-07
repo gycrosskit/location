@@ -5,8 +5,16 @@ interface RequestParams {
   requestId: number;
   timeoutMillis: number;
   maxAgeMillis: number;
-  maxAccuracyMeters: number;
+  maxAccuracyMeters?: number;
   useCachedLocation?: boolean;
+}
+
+interface LocationReply {
+  status: string;
+  latitude: number;
+  longitude: number;
+  accuracy?: number;
+  timestampMillis?: number;
 }
 
 /** 单笔定位桥；旧取消回执不能终止后继请求。 */
@@ -38,7 +46,7 @@ export class GycLocationModule extends KuiklyRenderBaseModule {
       const options = new LocationOptions();
       options.timeoutMillis = args.timeoutMillis;
       options.maxAgeMillis = args.maxAgeMillis;
-      options.maxAccuracyMeters = args.maxAccuracyMeters;
+      if (args.maxAccuracyMeters !== undefined) options.maxAccuracyMeters = args.maxAccuracyMeters;
       if (args.useCachedLocation !== undefined) {
         if (typeof args.useCachedLocation !== 'boolean') throw new Error('Invalid cache option');
         options.useCachedLocation = args.useCachedLocation;
@@ -51,10 +59,17 @@ export class GycLocationModule extends KuiklyRenderBaseModule {
         this.active = null;
         this.activeId = 0;
         const fix = result.fix;
-        callback?.(result.status === 'available' && fix && options.acceptsUpdate(fix) ? {
-          status: result.status, latitude: fix.latitude, longitude: fix.longitude,
-          accuracy: fix.accuracyMeters, timestampMillis: fix.timestampMillis
-        } : { status: result.status === 'available' ? 'unavailable' : result.status });
+        if (result.status === 'available' && fix && options.acceptsUpdate(fix)) {
+          const reply: LocationReply = {
+            status: 'available', latitude: fix.latitude, longitude: fix.longitude
+          };
+          // 非有限元数据无法用 JSON 表示，交由接收方使用缺省值。
+          if (Number.isFinite(fix.accuracyMeters)) reply.accuracy = fix.accuracyMeters;
+          if (Number.isFinite(fix.timestampMillis)) reply.timestampMillis = fix.timestampMillis;
+          callback?.(reply);
+        } else {
+          callback?.({ status: result.status === 'available' ? 'unavailable' : result.status });
+        }
       }).catch(() => {
         if (this.destroyed || this.active !== request) return;
         this.active = null;

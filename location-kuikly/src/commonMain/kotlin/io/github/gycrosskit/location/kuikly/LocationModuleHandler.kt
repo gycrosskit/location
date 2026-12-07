@@ -40,12 +40,18 @@ class LocationModuleHandler(private val client: LocationClient) {
                 require(method == "currentLocation" && !requests.containsKey(id))
                 val timeout = args.opt("timeoutMillis") as? Number ?: error("Missing timeout")
                 val age = args.opt("maxAgeMillis") as? Number ?: error("Missing maxAge")
-                val accuracy = args.opt("maxAccuracyMeters") as? Number ?: error("Missing accuracy")
+                val accuracy = args.opt("maxAccuracyMeters")
                 require(timeout.toDouble() == timeout.toLong().toDouble())
                 require(age.toDouble().isFinite() && age.toDouble() == age.toLong().toDouble())
+                require(accuracy == null || accuracy is Number)
                 val cached = args.opt("useCachedLocation")
                 require(cached == null || cached is Boolean)
-                LocationOptions(timeout.toLong(), age.toLong(), accuracy.toDouble(), cached as? Boolean ?: true)
+                LocationOptions(
+                    timeoutMillis = timeout.toLong(),
+                    maxAgeMillis = age.toLong(),
+                    maxAccuracyMeters = (accuracy as? Number)?.toDouble() ?: LocationOptions().maxAccuracyMeters,
+                    useCachedLocation = cached as? Boolean ?: true,
+                )
             } catch (_: Exception) {
                 callback("{\"status\":\"error\"}")
                 return@launch
@@ -58,7 +64,9 @@ class LocationModuleHandler(private val client: LocationClient) {
                                 put("status", "available")
                                 put("latitude", result.fix.latitude)
                                 put("longitude", result.fix.longitude)
-                                put("accuracy", result.fix.accuracyMeters)
+                                // JSON 无法携带非有限数，保留坐标和可序列化的元数据。
+                                val accuracy = result.fix.accuracyMeters
+                                if (accuracy.isFinite()) put("accuracy", accuracy)
                                 put("timestampMillis", result.fix.timestampMillis)
                             }
                             LocationResult.PermissionMissing -> put("status", "permission_missing")

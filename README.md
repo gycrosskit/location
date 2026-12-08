@@ -8,7 +8,7 @@ Kuikly 由宿主统一选择版本；组件构建基线、允许范围及消费�
 
 组件构建最低基线为 Kuikly 2.29.1；允许范围、宿主选择及 2.30 消费边界见[功能与平台差异](docs/功能与平台差异.md#kuikly-版本与宿主选择)。历史 Tag 与验收记录保持原范围。
 
-Maven 与私有 OHPM 使用 `2.0.0`，iOS 通过 Git Pod `native-2.0.0` 接入。既有 [Maven 1.0.0](https://github.com/gycrosskit/location/releases/tag/1.0.0) 与 [HAR 1.0.0](https://github.com/gycrosskit/location/releases/tag/har-1.0.0) 保留原 Tag 和字节；OHPM Registry 是否可安装须独立核验。
+Maven 为 `2.0.0`，iOS 通过 Git Pod `native-2.0.0` 接入；API 20 兼容 HAR／私有 OHPM 候选为 `2.0.1`。既有 [Maven 1.0.0](https://github.com/gycrosskit/location/releases/tag/1.0.0) 与 [HAR 1.0.0](https://github.com/gycrosskit/location/releases/tag/har-1.0.0) 保留原 Tag 和字节；OHPM Registry 是否可安装须独立核验。
 
 ## 当前功能与平台边界
 
@@ -26,7 +26,7 @@ core 提供前台单次定位、可选缓存、坐标校验与取消；不提供
 | --- | --- | --- |
 | Android | KMP `location-core`，`LocationManager` | API 24+ |
 | iOS | KMP `location-core`，`CoreLocation` | iOS 14+（使用实例 `authorizationStatus` API） |
-| HarmonyOS | 原生 `location-native` HAR，`geoLocationManager` | 当前 HAR 的 target/compatible SDK 均为 API 22 |
+| HarmonyOS | 原生 `location-native` HAR，`geoLocationManager` | HAR 目标 API 22，最低兼容 API 20 |
 
 KMP 使用 Kotlin `2.2.21-1.0.0`、coroutines `1.10.2`。`location-kuikly` 提供三端调用侧与 Android/iOS receiver，core 的 `ohosArm64` 变体只含公共 API。不提供 Swift Package；JVM 变体只含公共 API/数据与测试逻辑，无 JVM 定位实现。
 
@@ -61,10 +61,10 @@ ohosArm64Main.dependencies {
 }
 ```
 
-HarmonyOS 原生包目标 `2.0.0` 通过私仓独立安装；历史 [1.0.0 Release HAR](https://github.com/gycrosskit/location/releases/tag/har-1.0.0) 与 Registry 可安装性分别核验，下方命令须在调用方已配置私仓只读 scope 的会话中执行，并以精确 Registry 查询/安装结果为准：
+HarmonyOS 原生包候选 `2.0.1` 通过私仓独立安装；历史 [1.0.0 Release HAR](https://github.com/gycrosskit/location/releases/tag/har-1.0.0) 与 Registry 可安装性分别核验，下方命令须在调用方已配置私仓只读 scope 的会话中执行，并以精确 Registry 查询/安装结果为准：
 
 ```sh
-ohpm install @gycrosskit/location-native@2.0.0
+ohpm install @gycrosskit/location-native@2.0.1
 ```
 
 ## 最小使用

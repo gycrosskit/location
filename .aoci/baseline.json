@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T08:48:06Z",
-  "updated_at": "2026-12-07T01:47:37Z",
+  "updated_at": "2026-12-08T02:40:55Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -41,15 +41,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "e9ac45b4e2e00c1ae3bbe2cf6880bf223f7e34cd61459475bf856a78f4a02aa6",
-      "size": 9310,
-      "normalized_sha256": "e9ac45b4e2e00c1ae3bbe2cf6880bf223f7e34cd61459475bf856a78f4a02aa6"
+      "sha256": "9a3a88c6f9950db192448ae745da79ab8151c9331094a77ce49bad213262bd23",
+      "size": 9333,
+      "normalized_sha256": "9a3a88c6f9950db192448ae745da79ab8151c9331094a77ce49bad213262bd23"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "7b8ae267ad0aaf38cfc98d90f6f9d9ac3955e6a91f2362efd50302861d4f4071",
-      "size": 25124,
-      "normalized_sha256": "7b8ae267ad0aaf38cfc98d90f6f9d9ac3955e6a91f2362efd50302861d4f4071"
+      "sha256": "56f9a6d48b1c8e09b82b0dac2d5bfdc32eccd67d1ee14ac63c3d0e4cdc6ae161",
+      "size": 25005,
+      "normalized_sha256": "56f9a6d48b1c8e09b82b0dac2d5bfdc32eccd67d1ee14ac63c3d0e4cdc6ae161"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -77,9 +77,9 @@
     },
     "docs/功能与平台差异.md": {
       "role": "index",
-      "sha256": "3b6751b61285a166dffe401b07ada5e0a931b60a431b5a302b75231c62687bd1",
-      "size": 11830,
-      "normalized_sha256": "3b6751b61285a166dffe401b07ada5e0a931b60a431b5a302b75231c62687bd1"
+      "sha256": "6b05315353e1c359440e5dae5ce6a5161604ff92e39b3c8ac9644d3cc6c32021",
+      "size": 11867,
+      "normalized_sha256": "6b05315353e1c359440e5dae5ce6a5161604ff92e39b3c8ac9644d3cc6c32021"
     },
     "docs/发布验收-0.1.2.md": {
       "role": "index",
@@ -101,9 +101,9 @@
     },
     "docs/接入指南.md": {
       "role": "index",
-      "sha256": "96935c3f31b15cc47eff33a40ae1c404e7faf1c1d6c637fb83fbefd8840bc1c0",
-      "size": 7969,
-      "normalized_sha256": "96935c3f31b15cc47eff33a40ae1c404e7faf1c1d6c637fb83fbefd8840bc1c0"
+      "sha256": "664064e1e6c4d25ab5801f371612a49a1e5eb87a8465a0ac0fa8b22fe2eb0222",
+      "size": 7922,
+      "normalized_sha256": "664064e1e6c4d25ab5801f371612a49a1e5eb87a8465a0ac0fa8b22fe2eb0222"
     },
     "gradle.properties": {
       "role": "index",
@@ -256,9 +256,9 @@
     },
     "ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "cb62950cbfd40ccfc79ac9f8ee434f2f5a26be4aafda5d457d6cb5bf0346f46a",
+      "sha256": "7c90462c7f7f6e3cd6ef0aee6ca4dd69f9b0f82fc87ca0b3c58f52538e9530f5",
       "size": 342,
-      "normalized_sha256": "cb62950cbfd40ccfc79ac9f8ee434f2f5a26be4aafda5d457d6cb5bf0346f46a"
+      "normalized_sha256": "7c90462c7f7f6e3cd6ef0aee6ca4dd69f9b0f82fc87ca0b3c58f52538e9530f5"
     },
     "ohos/hvigor/hvigor-config.json5": {
       "role": "index",
@@ -274,9 +274,9 @@
     },
     "ohos/location-native/CHANGELOG.md": {
       "role": "index",
-      "sha256": "75a2abbbc157b0be95635c6fb332b87b0fb89592e12bff6798ca4b59af3caa66",
-      "size": 1931,
-      "normalized_sha256": "75a2abbbc157b0be95635c6fb332b87b0fb89592e12bff6798ca4b59af3caa66"
+      "sha256": "71f8f597d963dfc27b937148ea747d5b609147811ba279faa2688cf33e6c381d",
+      "size": 2088,
+      "normalized_sha256": "71f8f597d963dfc27b937148ea747d5b609147811ba279faa2688cf33e6c381d"
     },
     "ohos/location-native/Index.ets": {
       "role": "index",
@@ -292,9 +292,9 @@
     },
     "ohos/location-native/README.md": {
       "role": "index",
-      "sha256": "6b87e8681e567471f2a3667afdca16e36150051332a34f06bf5d06660c065a30",
-      "size": 1952,
-      "normalized_sha256": "6b87e8681e567471f2a3667afdca16e36150051332a34f06bf5d06660c065a30"
+      "sha256": "cdbe0ff468b46fef2e25be70f8d5eba7a68b7636b0fa069b688c776abb101fa2",
+      "size": 1954,
+      "normalized_sha256": "cdbe0ff468b46fef2e25be70f8d5eba7a68b7636b0fa069b688c776abb101fa2"
     },
     "ohos/location-native/build-profile.json5": {
       "role": "index",
@@ -316,9 +316,9 @@
     },
     "ohos/location-native/oh-package.json5": {
       "role": "index",
-      "sha256": "a26a11d9ff9263d5c5b3c975dccb366c28ceec892199870fbb8a351f1bbd336d",
+      "sha256": "2027a7836759fbbf79e294dcc29d297e1c23eaa8532a4c5d20fe236a3f60e711",
       "size": 382,
-      "normalized_sha256": "a26a11d9ff9263d5c5b3c975dccb366c28ceec892199870fbb8a351f1bbd336d"
+      "normalized_sha256": "2027a7836759fbbf79e294dcc29d297e1c23eaa8532a4c5d20fe236a3f60e711"
     },
     "ohos/location-native/src/main/ets/GycLocationModule.ets": {
       "role": "index",

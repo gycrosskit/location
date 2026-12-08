@@ -1,15 +1,15 @@
 # @gycrosskit/location-native
 
-> 本文对应 `2.0.0`，发布及精确渠道消费以对应发行回执为准。
+> HarmonyOS HAR／私有 OHPM 候选 `2.0.1`，发布及精确消费以对应发行回执为准。
 
 下列命令使用私有 OHPM，须核验精确版本是否可安装。
 
-前台单次定位，支持超时、缓存时效和取消。当前 HAR target/compatible SDK 为 HarmonyOS API 22。
+前台单次定位，支持超时、缓存时效和取消。HAR 目标 API 22，最低兼容 API 20。
 
 先使用调用方现有的私仓只读 scope 配置，再安装精确版本：
 
 ```sh
-ohpm install @gycrosskit/location-native@2.0.0
+ohpm install @gycrosskit/location-native@2.0.1
 ```
 
 ```typescript

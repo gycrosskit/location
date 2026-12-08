@@ -7,7 +7,7 @@ AGENTS.md[SQ7L]: F:约束定位组件评审、取消及请求归属，并定义 
 CHANGELOG.md[SV3T]: F:记录组件版本中的前台定位、缓存和桥接合同变化 | R:- | A:- | S:2.0.0 起调用方自行处理业务精度门槛，时间戳只限制缓存复用。
 GycLocationKuikly.podspec[FV6T]: F:声明 2.0.0 的 iOS Kuikly receiver 源码 Pod 和 Renderer 依赖范围 | R:code:iosApp/Sources/GycLocationKuikly/GycLocationModule.swift | A:GycLocationKuikly/Kuikly | S:从 native-版本 Tag 获取源码，最低 iOS14，宿主选择同一份 Renderer。
 LICENSE[SS2M]: F:规定组件 Apache2 许可、分发条件和免责声明 | R:- | A:- | S:-
-README.md[SG7S]: F:说明单次定位、三端安装、缓存时长和实时回执用法 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt,code:docs/功能与平台差异.md | A:- | S:2.0.0 的实时请求跳过显式缓存，系统回调可能先交付已有读数；各渠道以对应发行回执为准。
+README.md[SG7S]: F:说明单次定位、三端安装、缓存时长及实时回执用法 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt,code:docs/功能与平台差异.md | A:- | S:实时请求跳过显式缓存，系统回调可能先给已有读数；2.0.1 HAR最低API20并独立安装
 build.gradle.kts[FV6T]: F:固定 Kotlin 和 AGP 插件及各模块 Maven 坐标、版本与 Apache POM 许可 | R:code:settings.gradle.kts | A:VERSION环境变量 | S:缺省版本为 2.0.0，可由 VERSION 覆盖；源码声明不证明制品已发布。
 gradle.properties[FV4T]: F:配置Gradle堆、AndroidX及禁用目标兼容策略 | R:- | A:- | S:-
 gradlew[XV3M]: F:在Unix解析Java和wrapper路径并透传Gradle参数 | R:code:gradle/wrapper/gradle-wrapper.properties | A:命令行参数 | S:-
@@ -19,11 +19,11 @@ settings.gradle.kts[FV7T]: F:集中配置插件与依赖仓库并包含core和Ku
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/docs/===
 0.1.3发布验收.md[SV3M]: F:保留0.1.3历史发布、Maven实物校验和远程消费者证据 | R:- | A:- | S:当时 OHPM 精确安装仍 NOTFOUND
-功能与平台差异.md[SG7T]: F:定义三端定位权限、缓存时效、实时回执、取消及验证边界 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:公开API组、API合同与差异分类 | S:2.0.0 的精度和时间戳随新回执返回，时间戳只用于缓存时效；iOS 负精度标记坐标无效。历史测试结果按原版本理解。
+功能与平台差异.md[SG7T]: F:定义三端定位权限、缓存时效、实时回执、取消与验收边界 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:公开API组、API合同与差异分类 | S:时间戳只限制缓存复用，iOS负精度标记坐标无效；Harmony HAR最低API20、目标API22
 发布验收-0.1.2.md[SV3S]: F:保存0.1.2不可变来源、归档和实际远程 Maven消费验证 | R:- | A:- | S:component.url是生产者身份，不作为variant下载路径
 完整源码审查.md[SQ4M]: F:列出历史生产源码审查范围、API调用链与未验收能力 | R:- | A:- | S:历史源码及替身结果不代算设备定位验收
 开发与验证.md[SQ6T]: F:提供定位定向测试、HAR 构建、真实 SDK Module 和消费验证入口 | R:code:scripts/verify-kuikly-module.sh,code:scripts/verify-kuikly-assembly.sh | A:- | S:Simulator 生命周期以本轮 PASS 和完成记录为准，simctl 退出 0 不足以通过。
-接入指南.md[SG7S]: F:说明三端前台授权、缓存时长选择和 Kuikly 原生模块的 2.0.0 接入 | R:code:location-kuikly/src/commonMain/kotlin/io/github/gycrosskit/location/kuikly/LocationModule.kt,code:GycLocationKuikly.podspec | A:Android与iOS接入、HarmonyOS原生接入、Kuikly桥接 | S:Maven 与原生 HAR 或 Pod 分别安装，按页面取消；旧缓存开关 false 等价于时长为零。
+接入指南.md[SG7S]: F:说明前台授权、缓存时长选择和三端原生定位模块接线 | R:code:location-kuikly/src/commonMain/kotlin/io/github/gycrosskit/location/kuikly/LocationModule.kt,code:GycLocationKuikly.podspec | A:Android与iOS接入、HarmonyOS原生接入、Kuikly桥接 | S:2.0.1 HAR最低API20并独立于Maven和Pod安装；按页面取消，旧缓存开关false等价于零时长
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/gradle/===
 native-toolchain.properties[FV5T]: F:登记厂商Kotlin版本及iOS/OHOS Native目标集合 | R:- | A:- | S:-
@@ -77,7 +77,7 @@ IosLocationModuleHandler.kt[IH6T]: F:从宿主Shared framework导出iOS定位han
 app.json5[FV3T]: F:声明HAR工程演示应用的包标识和历史应用版本 | R:- | A:- | S:应用版本不等于OHPM包版本
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/ohos/===
-build-profile.json5[FV5T]: F:绑定LocationNative模块和HarmonyOS API22产品目标 | R:code:ohos/location-native/build-profile.json5 | A:default产品 | S:target与compatible均6.0.2(22)
+build-profile.json5[FV5T]: F:绑定LocationNative模块及HarmonyOS默认产品SDK版本 | R:code:ohos/location-native/build-profile.json5 | A:default产品 | S:目标6.0.2(22)，兼容6.0.0(20)
 hvigorfile.ts[FV3T]: F:注册根工程Hvigor appTasks | R:- | A:- | S:-
 oh-package.json5[FV3T]: F:声明Hvigor26根工程依赖容器 | R:- | A:- | S:-
 
@@ -85,14 +85,14 @@ oh-package.json5[FV3T]: F:声明Hvigor26根工程依赖容器 | R:- | A:- | S:-
 hvigor-config.json5[FV3T]: F:固定Hvigor26模型并保留默认执行及日志配置 | R:- | A:- | S:-
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/ohos/location-native/===
-CHANGELOG.md[SV3T]: F:按 HAR 版本记录缓存控制与各端配套发布变化 | R:- | A:- | S:2.0.0 统一缓存时长语义，并在保留有效坐标的前提下省略无法编码的回执元数据。
+CHANGELOG.md[SV3T]: F:记录HAR的缓存控制、坐标回执、分渠道版本和最低API演进 | R:code:ohos/location-native/README.md | A:- | S:-
 Index.ets[LH6T]: F:导出HAR原生定位类型、请求及Kuikly receiver | R:code:ohos/location-native/src/main/ets/LocationClient.ets,code:ohos/location-native/src/main/ets/GycLocationModule.ets | A:LocationClient,LocationOptions,LocationFix,LocationResult,LocationRequest,GycLocationModule | S:-
 LICENSE[SS2M]: F:携带HAR分发所需Apache2许可文本 | R:- | A:- | S:-
-README.md[SH6T]: F:说明 2.0.0 HAR 单次定位、缓存时长、前台授权、取消和 Kuikly 搭配 | R:code:ohos/location-native/src/main/ets/LocationClient.ets | A:@gycrosskit/location-native | S:源码构建、精确私库消费和设备验收分别记录。
+README.md[SH6T]: F:说明HAR 2.0.1独立安装、单次定位、缓存、前台授权和取消 | R:code:ohos/location-native/src/main/ets/LocationClient.ets | A:@gycrosskit/location-native | S:HAR最低API20，源构建、精确私库消费和真机验收分别记录
 build-profile.json5[FV4T]: F:配置LocationNative为Stage模式HarmonyOS默认目标 | R:- | A:default目标 | S:-
 hvigorfile.ts[FV3T]: F:注册HAR模块Hvigor harTasks | R:- | A:- | S:-
 oh-package-lock.json5[FV5T]: F:锁定Renderer2.29.1下载完整性与本地Native类型依赖 | R:code:ohos/location-native/oh-package.json5 | A:- | S:锁文件自动生成，宿主统一实际Renderer版本
-oh-package.json5[FV6T]: F:定义 location-native 2.0.0、导出入口和 Renderer 依赖 | R:code:ohos/location-native/Index.ets | A:@gycrosskit/location-native@2.0.0 | S:版本声明不证明 Registry 已发布或可安装。
+oh-package.json5[FV6T]: F:固定定位HAR 2.0.1的包入口、许可和Renderer依赖 | R:code:ohos/location-native/Index.ets | A:@gycrosskit/location-native@2.0.1 | S:Harmony HAR与Maven及Pod独立版本，Renderer仍精确依赖2.29.1
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/ohos/location-native/src/main/ets/===
 GycLocationModule.ets[IH8T]: F:桥接鸿蒙定位并返回有效经纬度及可编码的系统元数据 | R:code:ohos/location-native/src/main/ets/LocationClient.ets,code:location-kuikly/src/commonMain/kotlin/io/github/gycrosskit/location/kuikly/LocationModule.kt | A:GycLocationModule.call,onDestroy | S:取消匹配ID时同步撤销归属，后继无需等待旧Promise。缺失或非有限元数据不破坏可用坐标回执

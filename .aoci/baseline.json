@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T08:48:06Z",
-  "updated_at": "2026-12-08T02:40:55Z",
+  "updated_at": "2026-12-09T12:31:01Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -41,15 +41,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "9a3a88c6f9950db192448ae745da79ab8151c9331094a77ce49bad213262bd23",
-      "size": 9333,
-      "normalized_sha256": "9a3a88c6f9950db192448ae745da79ab8151c9331094a77ce49bad213262bd23"
+      "sha256": "d4ffa0b34e70816ee3262660aba4ca4c51ac8bda6a249b19ef240e7068b58d81",
+      "size": 9592,
+      "normalized_sha256": "d4ffa0b34e70816ee3262660aba4ca4c51ac8bda6a249b19ef240e7068b58d81"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "56f9a6d48b1c8e09b82b0dac2d5bfdc32eccd67d1ee14ac63c3d0e4cdc6ae161",
-      "size": 25005,
-      "normalized_sha256": "56f9a6d48b1c8e09b82b0dac2d5bfdc32eccd67d1ee14ac63c3d0e4cdc6ae161"
+      "sha256": "b5b1d45064ffac892e7274c3f82d8073c1a9ef75b8403ebef4c710a53416e0b4",
+      "size": 28880,
+      "normalized_sha256": "b5b1d45064ffac892e7274c3f82d8073c1a9ef75b8403ebef4c710a53416e0b4"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -77,9 +77,9 @@
     },
     "docs/功能与平台差异.md": {
       "role": "index",
-      "sha256": "6b05315353e1c359440e5dae5ce6a5161604ff92e39b3c8ac9644d3cc6c32021",
-      "size": 11867,
-      "normalized_sha256": "6b05315353e1c359440e5dae5ce6a5161604ff92e39b3c8ac9644d3cc6c32021"
+      "sha256": "5fde3ff45e26ef553baa0988fc48a6e28299bf1aedc99f390baef5929aa0f45e",
+      "size": 12929,
+      "normalized_sha256": "5fde3ff45e26ef553baa0988fc48a6e28299bf1aedc99f390baef5929aa0f45e"
     },
     "docs/发布验收-0.1.2.md": {
       "role": "index",
@@ -95,15 +95,15 @@
     },
     "docs/开发与验证.md": {
       "role": "index",
-      "sha256": "3989628e46b4ce17675f0fc9b477d88dfe6b112eeffc70519af00e5d255e6428",
-      "size": 7895,
-      "normalized_sha256": "3989628e46b4ce17675f0fc9b477d88dfe6b112eeffc70519af00e5d255e6428"
+      "sha256": "fb40158d60bf3e35015c344a6bb075bdf02b9e3c46eb903fce37b50bac326c1c",
+      "size": 8255,
+      "normalized_sha256": "fb40158d60bf3e35015c344a6bb075bdf02b9e3c46eb903fce37b50bac326c1c"
     },
     "docs/接入指南.md": {
       "role": "index",
-      "sha256": "664064e1e6c4d25ab5801f371612a49a1e5eb87a8465a0ac0fa8b22fe2eb0222",
-      "size": 7922,
-      "normalized_sha256": "664064e1e6c4d25ab5801f371612a49a1e5eb87a8465a0ac0fa8b22fe2eb0222"
+      "sha256": "05c0ed9711afc697fe15d53dfc4d6991281fc33305e9830895ba6f8bd855513e",
+      "size": 9532,
+      "normalized_sha256": "05c0ed9711afc697fe15d53dfc4d6991281fc33305e9830895ba6f8bd855513e"
     },
     "gradle.properties": {
       "role": "index",
@@ -164,6 +164,42 @@
       "size": 65,
       "normalized_sha256": "0e54d28098c21a8dc81df7b700f1f1dd0062bf6cb4390efe48555d98ef674748"
     },
+    "location-amap/build.gradle.kts": {
+      "role": "index",
+      "sha256": "36d5ab96c5ea7a89fe162e4754106fa75ac3b239c0153d4b17dec7204206d9e6",
+      "size": 1112,
+      "normalized_sha256": "36d5ab96c5ea7a89fe162e4754106fa75ac3b239c0153d4b17dec7204206d9e6"
+    },
+    "location-amap/consumer-rules.pro": {
+      "role": "index",
+      "sha256": "0e51b4de7ed440ae15324cb2558180a06f0d7e2b039157e5cc7f18144c52233e",
+      "size": 221,
+      "normalized_sha256": "0e51b4de7ed440ae15324cb2558180a06f0d7e2b039157e5cc7f18144c52233e"
+    },
+    "location-amap/src/androidMain/AndroidManifest.xml": {
+      "role": "index",
+      "sha256": "a0515509e90fbf772264d496cd77f9aeb988c1c0cae5c24dd11a00a44c82b2e8",
+      "size": 599,
+      "normalized_sha256": "a0515509e90fbf772264d496cd77f9aeb988c1c0cae5c24dd11a00a44c82b2e8"
+    },
+    "location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClient.kt": {
+      "role": "index",
+      "sha256": "c1ab51939065afb58d7291c8c8897ac31f80347892d484a6652cabfcb1fe7cc1",
+      "size": 2074,
+      "normalized_sha256": "c1ab51939065afb58d7291c8c8897ac31f80347892d484a6652cabfcb1fe7cc1"
+    },
+    "location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapSingleLocationClient.kt": {
+      "role": "index",
+      "sha256": "7e43d3fa2fb049e76f9f5a87f87ae1931af4e22b654a3cb011c7e2982b2dd0e7",
+      "size": 4900,
+      "normalized_sha256": "7e43d3fa2fb049e76f9f5a87f87ae1931af4e22b654a3cb011c7e2982b2dd0e7"
+    },
+    "location-amap/src/androidUnitTest/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClientTest.kt": {
+      "role": "index",
+      "sha256": "16bbbc507ce311f721a67ceea273574dd3989abc40dc54db4511f9c63343fe05",
+      "size": 5623,
+      "normalized_sha256": "16bbbc507ce311f721a67ceea273574dd3989abc40dc54db4511f9c63343fe05"
+    },
     "location-core/build.gradle.kts": {
       "role": "index",
       "sha256": "4f811f1fa56042ff0b08180f312d593f30980852e9272bdf56986ea2fd93fbe6",
@@ -190,9 +226,9 @@
     },
     "location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt": {
       "role": "index",
-      "sha256": "d25c8a83da4239ea010f022bc54279c253fea123fd97f2c259bf78db5a020af5",
-      "size": 3532,
-      "normalized_sha256": "d25c8a83da4239ea010f022bc54279c253fea123fd97f2c259bf78db5a020af5"
+      "sha256": "c26d95fb1c2bef2c2b5ad68a4bccbdaea235cee412ec0ba65e277c147d324efe",
+      "size": 3535,
+      "normalized_sha256": "c26d95fb1c2bef2c2b5ad68a4bccbdaea235cee412ec0ba65e277c147d324efe"
     },
     "location-core/src/commonTest/kotlin/io/github/gycrosskit/location/LocationOptionsTest.kt": {
       "role": "index",
@@ -358,9 +394,9 @@
     },
     "scripts/build.sh": {
       "role": "index",
-      "sha256": "66a41e1e7a70ee73fb448e09e146edd328dbcdc358af8202b06f141b10be20a6",
-      "size": 2311,
-      "normalized_sha256": "66a41e1e7a70ee73fb448e09e146edd328dbcdc358af8202b06f141b10be20a6"
+      "sha256": "fd724f34ce721d0f6bad008c858593ecbabccb6959ae7b45774fc4b81c93c67f",
+      "size": 2352,
+      "normalized_sha256": "fd724f34ce721d0f6bad008c858593ecbabccb6959ae7b45774fc4b81c93c67f"
     },
     "scripts/check-maven.py": {
       "role": "index",
@@ -388,9 +424,9 @@
     },
     "scripts/ci-release.sh": {
       "role": "index",
-      "sha256": "a5c13d47df28dbcbcb913343fbc56e8c6d94102c3fb699580b563921ea9f1cec",
-      "size": 1712,
-      "normalized_sha256": "a5c13d47df28dbcbcb913343fbc56e8c6d94102c3fb699580b563921ea9f1cec"
+      "sha256": "fcf843ca22a3e811163937e2b944a5daa6f2bfafe7badcf6861d27a7b05b13d2",
+      "size": 1927,
+      "normalized_sha256": "fcf843ca22a3e811163937e2b944a5daa6f2bfafe7badcf6861d27a7b05b13d2"
     },
     "scripts/ci-repositories.gradle": {
       "role": "index",
@@ -436,9 +472,9 @@
     },
     "settings.gradle.kts": {
       "role": "index",
-      "sha256": "198d50a6cde55cb6f8faef5e6a9cfc55fd6d4c72231d2bd46dff857aba472bbe",
-      "size": 1800,
-      "normalized_sha256": "198d50a6cde55cb6f8faef5e6a9cfc55fd6d4c72231d2bd46dff857aba472bbe"
+      "sha256": "bfcb9a31535a58511a8f9a66d2027688e4fa12d30dbb2304e03c70d82e533cff",
+      "size": 1818,
+      "normalized_sha256": "bfcb9a31535a58511a8f9a66d2027688e4fa12d30dbb2304e03c70d82e533cff"
     },
     "tests/kuikly-module.cjs": {
       "role": "index",
@@ -460,9 +496,9 @@
     },
     "verification-consumer/build.gradle.kts": {
       "role": "index",
-      "sha256": "b428099dd7175fe1a72b18d2386708afa21b133fdc6813cda0baac23617cfe92",
-      "size": 2255,
-      "normalized_sha256": "b428099dd7175fe1a72b18d2386708afa21b133fdc6813cda0baac23617cfe92"
+      "sha256": "bfca2a4523dccf1abd2061b2c3343175baf467e5733427798f339d566623e14a",
+      "size": 2559,
+      "normalized_sha256": "bfca2a4523dccf1abd2061b2c3343175baf467e5733427798f339d566623e14a"
     },
     "verification-consumer/gradle.properties": {
       "role": "index",
@@ -475,6 +511,12 @@
       "sha256": "e3e4d97ab5636ba2b11fc24342a590bef5e05df7069baae15965a05cc4b6989e",
       "size": 726,
       "normalized_sha256": "e3e4d97ab5636ba2b11fc24342a590bef5e05df7069baae15965a05cc4b6989e"
+    },
+    "verification-consumer/src/amapAndroidMain/kotlin/AmapProbe.kt": {
+      "role": "index",
+      "sha256": "86f800775b516ad047f21450321dfd61dd8d5379c7907bfa7fd5a80eb0113b50",
+      "size": 416,
+      "normalized_sha256": "86f800775b516ad047f21450321dfd61dd8d5379c7907bfa7fd5a80eb0113b50"
     },
     "verification-consumer/src/androidMain/kotlin/AndroidProbe.kt": {
       "role": "index",

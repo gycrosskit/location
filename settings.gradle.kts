@@ -37,4 +37,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "location"
-include(":location-core", ":location-kuikly")
+include(":location-core", ":location-kuikly", ":location-amap")

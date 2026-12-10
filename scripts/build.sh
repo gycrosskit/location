@@ -13,7 +13,7 @@ fi
 if [[ "$operation" == compile ]]; then
   [[ $# == 0 ]] || { echo 'Unexpected arguments' >&2; exit 2; }
   case "$platform" in
-    android) tasks=(:location-core:compileDebugKotlinAndroid :location-kuikly:compileDebugKotlinAndroid) ;;
+    android) tasks=(:location-core:compileDebugKotlinAndroid :location-kuikly:compileDebugKotlinAndroid :location-amap:compileDebugKotlinAndroid) ;;
     ios) tasks=(:location-core:compileKotlinIosArm64 :location-core:compileKotlinIosSimulatorArm64 :location-kuikly:compileKotlinIosArm64 :location-kuikly:compileKotlinIosSimulatorArm64) ;;
     harmony) tasks=(:location-core:compileKotlinOhosArm64 :location-kuikly:compileKotlinOhosArm64) ;;
     *) echo 'Unsupported compile platform' >&2; exit 2 ;;

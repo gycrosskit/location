@@ -1,7 +1,7 @@
 package io.github.gycrosskit.location
 
 /**
- * 坐标保持系统原始坐标系；不做地理编码或厂商坐标转换。
+ * 坐标保持定位来源返回的坐标系；不做地理编码或坐标转换。
  * @property latitude 纬度，角度，有效范围 -90..90。
  * @property longitude 经度，角度，有效范围 -180..180。
  * @property accuracyMeters 系统返回的水平精度半径（米），缺失时保留未知值。

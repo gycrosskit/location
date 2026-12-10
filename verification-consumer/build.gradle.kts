@@ -4,6 +4,7 @@ plugins {
 }
 val locationVersion = providers.gradleProperty("locationVersion").orElse("1.0.1").get()
 val verifyKuiklyNative = locationVersion !in setOf("0.1.0", "0.1.1", "0.1.2", "0.1.3", "0.1.4", "0.1.5")
+val verifyAmap = providers.gradleProperty("verifyAmap").orNull == "true"
 val kuiklyRenderFrameworkDir = providers.gradleProperty("kuiklyRenderFrameworkDir").orNull
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) } }
@@ -28,6 +29,10 @@ kotlin {
     ohosArm64()
     sourceSets {
         commonMain.dependencies { api("com.github.gycrosskit.location:location-core:$locationVersion") }
+        if (verifyAmap) {
+            androidMain.get().kotlin.srcDir("src/amapAndroidMain/kotlin")
+            androidMain.dependencies { implementation("com.github.gycrosskit.location:location-amap:$locationVersion") }
+        }
         ohosArm64Main.dependencies { implementation("com.github.gycrosskit.location:location-kuikly:$locationVersion") }
         if (verifyKuiklyNative) {
             androidMain.get().kotlin.srcDir("src/kuiklyNativeAndroidMain/kotlin")

@@ -30,6 +30,8 @@ core 提供前台单次定位、可选缓存、坐标校验与取消；不提供
 
 KMP 使用 Kotlin `2.2.21-1.0.0`、coroutines `1.10.2`。`location-kuikly` 提供三端调用侧与 Android/iOS receiver，core 的 `ohosArm64` 变体只含公共 API。不提供 Swift Package；JVM 变体只含公共 API/数据与测试逻辑，无 JVM 定位实现。
 
+Android 可选安装 `location-amap`，在系统定位阶段超时后尝试一次高德，沿用 `LocationClient` 和 Kuikly 模块回执。Key、隐私同意和依赖接线见 [Android 可选高德兜底](docs/接入指南.md#android-可选高德兜底)。
+
 ## 架构与调用流程
 
 `LocationClient` 统一单次定位契约，Android/iOS 使用系统定位，OHOS 经 HAR `LocationClient` 与 Kuikly `GycLocationModule` 接线。宿主负责前台授权和坐标业务处理，每个请求独立清理监听。

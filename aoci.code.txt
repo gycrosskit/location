@@ -7,7 +7,7 @@ AGENTS.md[SQ7L]: F:约束定位组件评审、取消及请求归属，并定义 
 CHANGELOG.md[SV3T]: F:记录组件版本中的前台定位、缓存和桥接合同变化 | R:- | A:- | S:2.0.0 起调用方自行处理业务精度门槛，时间戳只限制缓存复用。
 GycLocationKuikly.podspec[FV6T]: F:声明 2.0.0 的 iOS Kuikly receiver 源码 Pod 和 Renderer 依赖范围 | R:code:iosApp/Sources/GycLocationKuikly/GycLocationModule.swift | A:GycLocationKuikly/Kuikly | S:从 native-版本 Tag 获取源码，最低 iOS14，宿主选择同一份 Renderer。
 LICENSE[SS2M]: F:规定组件 Apache2 许可、分发条件和免责声明 | R:- | A:- | S:-
-README.md[SG7S]: F:说明单次定位、三端安装、缓存时长及实时回执用法 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt,code:docs/功能与平台差异.md | A:- | S:实时请求跳过显式缓存，系统回调可能先给已有读数；2.0.1 HAR最低API20并独立安装
+README.md[SG7S]: F:说明三端前台定位安装、缓存与 Android 可选高德兜底 | R:code:docs/接入指南.md,code:docs/功能与平台差异.md | A:- | S:实时请求跳过显式缓存，系统仍可能先回已有读数。HAR 2.0.1 独立安装且最低 API20。
 build.gradle.kts[FV6T]: F:固定 Kotlin 和 AGP 插件及各模块 Maven 坐标、版本与 Apache POM 许可 | R:code:settings.gradle.kts | A:VERSION环境变量 | S:缺省版本为 2.0.0，可由 VERSION 覆盖；源码声明不证明制品已发布。
 gradle.properties[FV4T]: F:配置Gradle堆、AndroidX及禁用目标兼容策略 | R:- | A:- | S:-
 gradlew[XV3M]: F:在Unix解析Java和wrapper路径并透传Gradle参数 | R:code:gradle/wrapper/gradle-wrapper.properties | A:命令行参数 | S:-
@@ -15,15 +15,15 @@ gradlew.bat[XV3T]: F:在Windows查找Java并启动Gradle wrapper | R:code:gradle
 jitpack-install.sh[OV7S]: F:核对不可变Tag的来源回执、摘要和安全归档后安装同版Maven制品 | R:code:jitpack.yml | A:repository,VERSION,可选目标目录 | S:校验HEAD和tree、归档尺寸及哈希；拒绝路径穿越、链接、重复成员和膨胀包，禁止重编替代制品
 jitpack.yml[FV5T]: F:使用JDK21运行location同版Maven制品安装入口 | R:code:jitpack-install.sh | A:JitPack install | S:-
 release-pack.py[OV6T]: F:仅将指定版本Maven publication归档并回读metadata与ZIP完整性 | R:code:scripts/package-maven.sh | A:repository,output,version | S:不携带AppleDouble文件，也不将旧staging版本混入候选
-settings.gradle.kts[FV7T]: F:集中配置插件与依赖仓库并包含core和Kuikly两个模块 | R:code:build.gradle.kts | A:location根构建 | S:Kuikly用exclusiveContent读取完整module元数据，避免POM镜像回落到不存在根JAR；禁止子项目声明仓库
+settings.gradle.kts[FV7T]: F:集中配置插件与依赖仓库并纳入 core、Kuikly、Android 高德模块 | R:code:build.gradle.kts,code:location-amap/build.gradle.kts | A:location根构建 | S:Kuikly从专用仓库读取完整module元数据，避免POM镜像回落到不存在根JAR；仓库禁止子项目再声明。
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/docs/===
 0.1.3发布验收.md[SV3M]: F:保留0.1.3历史发布、Maven实物校验和远程消费者证据 | R:- | A:- | S:当时 OHPM 精确安装仍 NOTFOUND
-功能与平台差异.md[SG7T]: F:定义三端定位权限、缓存时效、实时回执、取消与验收边界 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:公开API组、API合同与差异分类 | S:时间戳只限制缓存复用，iOS负精度标记坐标无效；Harmony HAR最低API20、目标API22
+功能与平台差异.md[SG7T]: F:定义三端定位权限、缓存、回执与 Android 兜底，记录实际验收覆盖 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt,code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClient.kt,code:docs/接入指南.md | A:公开API组、API合同与差异分类、验证范围 | S:时间戳只限制缓存复用，iOS负精度标记无效。OPPO以受控系统超时触发真实高德，已核对扫码与H5回执，公网消费另验。Harmony HAR最低API20。
 发布验收-0.1.2.md[SV3S]: F:保存0.1.2不可变来源、归档和实际远程 Maven消费验证 | R:- | A:- | S:component.url是生产者身份，不作为variant下载路径
 完整源码审查.md[SQ4M]: F:列出历史生产源码审查范围、API调用链与未验收能力 | R:- | A:- | S:历史源码及替身结果不代算设备定位验收
-开发与验证.md[SQ6T]: F:提供定位定向测试、HAR 构建、真实 SDK Module 和消费验证入口 | R:code:scripts/verify-kuikly-module.sh,code:scripts/verify-kuikly-assembly.sh | A:- | S:Simulator 生命周期以本轮 PASS 和完成记录为准，simctl 退出 0 不足以通过。
-接入指南.md[SG7S]: F:说明前台授权、缓存时长选择和三端原生定位模块接线 | R:code:location-kuikly/src/commonMain/kotlin/io/github/gycrosskit/location/kuikly/LocationModule.kt,code:GycLocationKuikly.podspec | A:Android与iOS接入、HarmonyOS原生接入、Kuikly桥接 | S:2.0.1 HAR最低API20并独立于Maven和Pod安装；按页面取消，旧缓存开关false等价于零时长
+开发与验证.md[SQ6T]: F:提供定位定向测试、Android 高德独立消费、HAR 及真实 Kuikly 验证入口 | R:code:verification-consumer/build.gradle.kts,code:scripts/verify-kuikly-module.sh | A:- | S:高德单测使用受控定位回执。Simulator 以本轮 PASS 和完成记录为准，simctl 退出 0 不足以通过。
+接入指南.md[SG7S]: F:说明三端前台授权、缓存控制、原生模块与 Android 可选高德接线 | R:code:location-kuikly/src/commonMain/kotlin/io/github/gycrosskit/location/kuikly/LocationModule.kt,code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClient.kt,code:GycLocationKuikly.podspec | A:Android与iOS接入、HarmonyOS原生接入、Kuikly桥接 | S:高德 Key 对应包名和签名。宿主可复用现有隐私门槛并直接注册，注册时不初始化SDK。HAR 2.0.1 独立安装且最低API20。旧缓存开关false等价于零时长。
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/gradle/===
 native-toolchain.properties[FV5T]: F:登记厂商Kotlin版本及iOS/OHOS Native目标集合 | R:- | A:- | S:-
@@ -48,7 +48,7 @@ AndroidLocationDeadlineTest.kt[TH5T]: F:验证Android到期重读撤销权限并
 AndroidLocationProviderTest.kt[TH6S]: F:回归旧版GPS授权、缓存候选的时间优先级、实时坐标和监听清理 | R:code:location-core/src/androidMain/kotlin/io/github/gycrosskit/location/AndroidLocationClient.kt | A:AndroidLocationProviderTest | S:正值缓存过期后等待原生回调，时长为零总会注册监听；Robolectric替身不证明设备行为
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/location-core/src/commonMain/kotlin/io/github/gycrosskit/location/===
-Location.kt[LH9T]: F:定义定位输入、原始经纬度与元数据、缓存验收和定位终态 | R:- | A:LocationOptions.cacheMaxAgeMillis,LocationOptions.accepts,LocationOptions.acceptsUpdate,LocationClient,LocationFix,LocationResult | S:正缓存时长要求时间戳非负且未过期；实时验收只查坐标范围。旧缓存开关false折算为零；取消继续传播
+Location.kt[LH9T]: F:定义定位输入、定位来源的原始经纬度与元数据、缓存验收和定位终态 | R:- | A:LocationOptions.cacheMaxAgeMillis,LocationOptions.accepts,LocationOptions.acceptsUpdate,LocationClient,LocationFix,LocationResult | S:正缓存时长要求时间戳非负且未过期；实时验收只查坐标范围。旧缓存开关false折算为零，取消继续传播。
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/location-core/src/commonTest/kotlin/io/github/gycrosskit/location/===
 LocationOptionsTest.kt[TH5T]: F:验证缓存时长边界、未来与过期缓存回退及实时坐标验收 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:LocationOptionsTest | S:零时长连同毫秒缓存也不接受，实时合法坐标允许异常时间或缺失精度
@@ -105,12 +105,12 @@ module.json5[FV4T]: F:声明LocationNative HAR模块及default/tablet设备类�
 location.test.cjs[TH6S]: F:转译定位ArkTS并验证缓存窗口、实时坐标、超时和取消 | R:code:ohos/location-native/src/main/ets/LocationClient.ets | A:Node检查入口 | S:使用LocationKit替身验证零TTL跳过系统缓存和异常元数据仍返回坐标
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/scripts/===
-build.sh[OV7T]: F:按显式operation/platform调用组件最小编译与Maven/HAR打包入口 | R:code:scripts/package-maven.sh,code:scripts/ci-build-kuikly-render.sh | A:compile|package --platform | S:Harmony compile继续构建真实HAR；依赖已准备标志只控制ohpm install，实际构建仍需执行
+build.sh[OV7T]: F:按操作与平台调用定向编译和 Maven/HAR 打包，Android 编译含可选高德模块 | R:code:scripts/package-maven.sh,code:scripts/ci-build-kuikly-render.sh | A:compile|package --platform | S:Harmony compile仍需构建真实HAR，依赖准备标志只影响ohpm install。
 check-maven.py[XQ7M]: F:校验本地Maven元数据、精确变体引用、字节摘要、sidecar与许可 | R:- | A:repository,group,version,modules_csv,native_targets_csv | S:解析snapshot实物及available-at同名变体，可限制JVM字节码major；实际文件必须存在且匹配声明
 check-public-maven.py[XQ7L]: F:只读审计不可变JitPack标签身份和公开publication实物、变体及sidecar | R:- | A:--repo,--version,--commit,--expected-publications | S:要求ok公开Tag及完整SHA，明确记录渠道sidecar限制；不以构建消费者替代逐字节制品核对
 ci-build-kuikly-render.sh[OV6S]: F:构建固定Renderer和可选本地或不可变远程Module Pod供Simulator检查 | R:code:GycLocationKuikly.podspec | A:绝对构建目录,可选Pod和远程Tag | S:Pod参数严格校验，远程来源必须提供仓库与Tag，宿主所选SDK另验消费
 ci-java.security[FV3T]: F:配置CI正向DNS缓存一小时并禁用负缓存 | R:- | A:- | S:-
-ci-release.sh[OV7T]: F:从真实远端Tag取身份后复验同版归档与公开Maven发布清单 | R:code:jitpack-install.sh,code:scripts/check-maven.py,code:scripts/check-public-maven.py | A:VERSION | S:使用远端不可变Tag而非PR HEAD；历史0.1.0至0.1.5保留旧publication清单
+ci-release.sh[OV7T]: F:从远端 Tag 核对同版 Maven 归档和公开发布清单 | R:code:jitpack-install.sh,code:scripts/check-maven.py,code:scripts/check-public-maven.py | A:VERSION | S:按不可变Tag源码判断是否额外验证高德根与Android坐标；历史0.1.0至0.1.5保留旧清单。
 ci-repositories.gradle[FV6T]: F:配置CI编译缓存、强制执行行为测试及受控Maven仓库解析 | R:- | A:GYC_CI_BUILD_CACHE | S:DNS预热失败继续交由实际解析裁决；只限定Eazytec厂商版本并移除CI中不稳定Aliyun镜像
 jitpack-metadata.py[XV7T]: F:原子预校验并移除JitPack不能保留的sources/metadata及空资源变体 | R:- | A:normalize,staging路径 | S:非空资源禁止裁剪，必须修复发布；先校验全体再写入，避免半改仓库
 package-maven.sh[OV6T]: F:发布当前版本到全新staging并规范元数据、生成归档及SHA256 | R:code:scripts/jitpack-metadata.py,code:release-pack.py | A:VERSION和额外Gradle参数 | S:已有staging或归档直接拒绝，避免混入旧候选
@@ -125,7 +125,7 @@ test_jitpack_install.py[TQ6T]: F:执行真实安装器校验段覆盖来源、�
 
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/verification-consumer/===
 NativeModuleAssembly.swift[TQ6T]: F:用导出的真实consumer类型为Swift receiver装配handler方法引用 | R:code:iosApp/Sources/GycLocationKuikly/GycLocationModule.swift,code:location-kuikly/src/iosMain/kotlin/io/github/gycrosskit/location/kuikly/IosLocationModuleHandler.kt | A:configureLocationModule | S:依赖真实framework头文件，不自行实现transport
-build.gradle.kts[FV6T]: F:建立独立多平台Maven消费者并为Simulator导出定位framework | R:code:verification-consumer/settings.gradle.kts | A:locationVersion,kuiklyRenderFrameworkDir | S:0.1.0至0.1.5禁用当时不存在的Android/iOS Native接线；较新版本导出Kuikly且链接真实Renderer
+build.gradle.kts[FV6T]: F:编译独立多平台 Maven 消费者，支持可选 Android 高德注册和 Simulator framework | R:code:verification-consumer/settings.gradle.kts,code:verification-consumer/src/amapAndroidMain/kotlin/AmapProbe.kt | A:locationVersion,verifyAmap,kuiklyRenderFrameworkDir | S:verifyAmap仅打开Android高德依赖和probe。0.1.0至0.1.5禁用当时不存在的Android/iOS原生接线。新版导出Kuikly且链接真实Renderer。
 gradle.properties[FV3T]: F:配置独立消费者Gradle堆与AndroidX | R:- | A:- | S:-
 settings.gradle.kts[FV5T]: F:限定定位坐标仓库并允许显式本地staging或默认JitPack消费 | R:code:verification-consumer/build.gradle.kts | A:locationRepository | S:本地staging与公网消费需分别留证
 候选验收.md[SQ3M]: F:保存0.1.1候选、远程Maven和Release HAR精确消费历史证据 | R:- | A:- | S:当时Registry安装NOTFOUND，审核受理不等于可安装
@@ -161,3 +161,20 @@ LocationModuleHandlerTest.kt[TH6S]: F:验证定位handler的请求归属、缓�
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/verification/ci/===
 test_cache_contract.py[TQ3T]: F:静态检查编译缓存开关与行为测试禁缓存规则存在 | R:code:scripts/ci-repositories.gradle | A:Python断言入口 | S:文本合同检查不证明实际任务执行
 test_module_check.py[TQ6S]: F:以SDK命令替身执行真实shell门禁覆盖延迟完成、失败和诊断收集 | R:code:scripts/verify-kuikly-module.sh | A:Python检查入口 | S:测试缩短deadline且隔离HOME；不证明Swift编译或真实Simulator生命周期
+
+===/Users/guoyang/.codex/worktrees/aoci-location/location/location-amap/===
+build.gradle.kts[FV6T]: F:发布可选 Android 高德兜底的 KMP 根坐标与 Android Release 变体 | R:code:location-core/build.gradle.kts,code:location-amap/consumer-rules.pro | A:location-amap | S:高德 SDK 为实现依赖，core 契约继续作为公开依赖。consumer rules 交给宿主打包时合并。
+consumer-rules.pro[FV5T]: F:随高德 AAR 向宿主传递 SDK 官方保留规则 | R:code:location-amap/build.gradle.kts | A:- | S:保留规则包括 SDK 反射及底层定位包，启用宿主 R8 时仍需保留。
+
+===/Users/guoyang/.codex/worktrees/aoci-location/location/location-amap/src/androidMain/===
+AndroidManifest.xml[FH5T]: F:声明高德定位所需网络权限和非导出的定位服务 | R:code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapSingleLocationClient.kt | A:APSService | S:前台定位运行时权限仍由宿主管理。
+
+===/Users/guoyang/.codex/worktrees/aoci-location/location/location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/===
+AmapFallbackLocationClient.kt[AH8T]: F:在同一单次定位合同内编排系统优先和高德兜底 | R:code:location-core/src/androidMain/kotlin/io/github/gycrosskit/location/AndroidLocationClient.kt,code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapSingleLocationClient.kt | A:AmapFallbackLocationClient(Context,apiKey),currentLocation | S:宿主确认隐私同意后选用。仅系统阶段超时可切换，至少12秒才预留8秒，无Key时系统使用完整预算。以单调时钟计算高德剩余时间。
+AmapSingleLocationClient.kt[IH8S]: F:将一次高德 SDK 回调适配为现有 Android 定位结果 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt,code:location-amap/src/androidMain/AndroidManifest.xml | A:AmapSingleLocationClient.currentLocation | S:按需初始化并通知 SDK 已展示政策和同意，宿主负责启用条件。仅验有效坐标，WGS84与GCJ02及精度、采集时间原样使用。超时和取消清理本次 SDK 实例，迟到及重复回执不交付。
+
+===/Users/guoyang/.codex/worktrees/aoci-location/location/location-amap/src/androidUnitTest/kotlin/io/github/gycrosskit/location/amap/===
+AmapFallbackLocationClientTest.kt[TH6S]: F:验证系统超时后的预算传递、原样交付、失败和宿主取消 | R:code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClient.kt | A:AmapFallbackLocationClientTest | S:用虚拟时间和受控定位回执验证无兜底及短预算时保持完整系统时限，并覆盖两阶段取消。
+
+===/Users/guoyang/.codex/worktrees/aoci-location/location/verification-consumer/src/amapAndroidMain/kotlin/===
+AmapProbe.kt[TH5T]: F:用 Maven 制品编译仅接收 Context 和 Key 的高德客户端及 Kuikly 注册调用 | R:code:location-amap/src/androidMain/kotlin/io/github/gycrosskit/location/amap/AmapFallbackLocationClient.kt,code:location-kuikly/src/androidMain/kotlin/io/github/gycrosskit/location/kuikly/AndroidLocationModule.kt | A:registerOptionalAmapLocation | S:只编译装配，未触发 SDK 运行。

@@ -3,7 +3,7 @@
 ===/Users/guoyang/.codex/worktrees/aoci-location/location/===
 .gitattributes[FV4T]: F:统一文本检出的 LF 字节以保持 AOCI 原始摘要跨平台一致 | R:- | A:- | S:二进制自动识别，保持原字节
 .gitignore[FV4T]: F:排除构建缓存、工具链本机配置及 CI 下发脚本 | R:- | A:- | S:共享 CI 脚本由可信入口下发，不随组件提交
-AGENTS.md[SQ7L]: F:约束定位组件评审、取消及请求归属，并定义 AOCI 读取和维护合同 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:- | S:取消必须继续传播，旧请求不能停止新定位；AOCI 语义需来自绑定源码
+AGENTS.md[SQ7T]: F:规定定位请求时效、精度和取消的审查要点，区分自动评审、专项任务与索引维护 | R:code:location-core/src/commonMain/kotlin/io/github/gycrosskit/location/Location.kt | A:- | S:粗略授权满足精度即可用，旧 cancel 不能停止新请求，协程取消须继续传播
 CHANGELOG.md[SV3T]: F:记录组件版本中的前台定位、缓存和桥接合同变化 | R:- | A:- | S:2.0.0 起调用方自行处理业务精度门槛，时间戳只限制缓存复用。
 GycLocationKuikly.podspec[FV6T]: F:声明 2.0.0 的 iOS Kuikly receiver 源码 Pod 和 Renderer 依赖范围 | R:code:iosApp/Sources/GycLocationKuikly/GycLocationModule.swift | A:GycLocationKuikly/Kuikly | S:从 native-版本 Tag 获取源码，最低 iOS14，宿主选择同一份 Renderer。
 LICENSE[SS2M]: F:规定组件 Apache2 许可、分发条件和免责声明 | R:- | A:- | S:-

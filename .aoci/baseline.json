@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-19T08:48:06Z",
-  "updated_at": "2026-12-14T10:33:49Z",
+  "updated_at": "2026-12-24T12:12:29Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -23,9 +23,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "1ab651764ebd5afa407cf922acc22686afc34de782bef085004bfc4d4c03f7ff",
-      "size": 3070,
-      "normalized_sha256": "1ab651764ebd5afa407cf922acc22686afc34de782bef085004bfc4d4c03f7ff"
+      "sha256": "4100cbc15d25bae5580d7a7a75054f431d67666d5aecde9b42fa43b2d6ebec46",
+      "size": 3281,
+      "normalized_sha256": "4100cbc15d25bae5580d7a7a75054f431d67666d5aecde9b42fa43b2d6ebec46"
     },
     "GycLocationKuikly.podspec": {
       "role": "index",
@@ -41,15 +41,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "d4ffa0b34e70816ee3262660aba4ca4c51ac8bda6a249b19ef240e7068b58d81",
+      "sha256": "28b78f14015fb7584bbc8a731a5909601c0e37064a67ab1a2d5d200e5917230f",
       "size": 9592,
-      "normalized_sha256": "d4ffa0b34e70816ee3262660aba4ca4c51ac8bda6a249b19ef240e7068b58d81"
+      "normalized_sha256": "28b78f14015fb7584bbc8a731a5909601c0e37064a67ab1a2d5d200e5917230f"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "16ff19b8c1ae61a778d7df8451a52971dcb95b16c8bf57f37130085396d35f30",
-      "size": 28907,
-      "normalized_sha256": "16ff19b8c1ae61a778d7df8451a52971dcb95b16c8bf57f37130085396d35f30"
+      "sha256": "d3e67945e5f9c2ef0c4adf7b7b95d8c363d6f94b187a6cfa1fe17f785c9e7bf1",
+      "size": 28983,
+      "normalized_sha256": "d3e67945e5f9c2ef0c4adf7b7b95d8c363d6f94b187a6cfa1fe17f785c9e7bf1"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -77,9 +77,9 @@
     },
     "docs/功能与平台差异.md": {
       "role": "index",
-      "sha256": "5fde3ff45e26ef553baa0988fc48a6e28299bf1aedc99f390baef5929aa0f45e",
+      "sha256": "fa5ef9f7f36a968a5ff2587d718634134e334aa363c8c0be65f1e3880ab41b0d",
       "size": 12929,
-      "normalized_sha256": "5fde3ff45e26ef553baa0988fc48a6e28299bf1aedc99f390baef5929aa0f45e"
+      "normalized_sha256": "fa5ef9f7f36a968a5ff2587d718634134e334aa363c8c0be65f1e3880ab41b0d"
     },
     "docs/发布验收-0.1.2.md": {
       "role": "index",
@@ -101,9 +101,9 @@
     },
     "docs/接入指南.md": {
       "role": "index",
-      "sha256": "05c0ed9711afc697fe15d53dfc4d6991281fc33305e9830895ba6f8bd855513e",
+      "sha256": "59a0ffaf791e9b730eee75e2647a1a74e5b4e8ee9cf6318f86e1c26e2d2212f9",
       "size": 9532,
-      "normalized_sha256": "05c0ed9711afc697fe15d53dfc4d6991281fc33305e9830895ba6f8bd855513e"
+      "normalized_sha256": "59a0ffaf791e9b730eee75e2647a1a74e5b4e8ee9cf6318f86e1c26e2d2212f9"
     },
     "gradle.properties": {
       "role": "index",
@@ -292,9 +292,9 @@
     },
     "ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "7c90462c7f7f6e3cd6ef0aee6ca4dd69f9b0f82fc87ca0b3c58f52538e9530f5",
+      "sha256": "5abbd9290586cecff02523753a861d5b2bd574cbb13d230f4dd9d5a19233406d",
       "size": 342,
-      "normalized_sha256": "7c90462c7f7f6e3cd6ef0aee6ca4dd69f9b0f82fc87ca0b3c58f52538e9530f5"
+      "normalized_sha256": "5abbd9290586cecff02523753a861d5b2bd574cbb13d230f4dd9d5a19233406d"
     },
     "ohos/hvigor/hvigor-config.json5": {
       "role": "index",
@@ -310,9 +310,9 @@
     },
     "ohos/location-native/CHANGELOG.md": {
       "role": "index",
-      "sha256": "71f8f597d963dfc27b937148ea747d5b609147811ba279faa2688cf33e6c381d",
-      "size": 2088,
-      "normalized_sha256": "71f8f597d963dfc27b937148ea747d5b609147811ba279faa2688cf33e6c381d"
+      "sha256": "15859e9e9edb9ad78e0495a9ed262dab8d24b954505ef48668418959dff6eae9",
+      "size": 2283,
+      "normalized_sha256": "15859e9e9edb9ad78e0495a9ed262dab8d24b954505ef48668418959dff6eae9"
     },
     "ohos/location-native/Index.ets": {
       "role": "index",
@@ -328,9 +328,9 @@
     },
     "ohos/location-native/README.md": {
       "role": "index",
-      "sha256": "cdbe0ff468b46fef2e25be70f8d5eba7a68b7636b0fa069b688c776abb101fa2",
+      "sha256": "d4d52a3370eb26de643d43f4ca0da3b5dcbc582d83b468daa568d37f7d3ce152",
       "size": 1954,
-      "normalized_sha256": "cdbe0ff468b46fef2e25be70f8d5eba7a68b7636b0fa069b688c776abb101fa2"
+      "normalized_sha256": "d4d52a3370eb26de643d43f4ca0da3b5dcbc582d83b468daa568d37f7d3ce152"
     },
     "ohos/location-native/build-profile.json5": {
       "role": "index",
@@ -352,9 +352,9 @@
     },
     "ohos/location-native/oh-package.json5": {
       "role": "index",
-      "sha256": "2027a7836759fbbf79e294dcc29d297e1c23eaa8532a4c5d20fe236a3f60e711",
+      "sha256": "808a2de455c58faf21bdadcbd8a8b5da8526440662afe30e5c321c1fec6bed7e",
       "size": 382,
-      "normalized_sha256": "2027a7836759fbbf79e294dcc29d297e1c23eaa8532a4c5d20fe236a3f60e711"
+      "normalized_sha256": "808a2de455c58faf21bdadcbd8a8b5da8526440662afe30e5c321c1fec6bed7e"
     },
     "ohos/location-native/src/main/ets/GycLocationModule.ets": {
       "role": "index",
@@ -364,9 +364,9 @@
     },
     "ohos/location-native/src/main/ets/LocationClient.ets": {
       "role": "index",
-      "sha256": "96469a822cad0aaf2e72515d90791a12b068f7749bb896df6ee88cdc823acc2c",
-      "size": 6631,
-      "normalized_sha256": "96469a822cad0aaf2e72515d90791a12b068f7749bb896df6ee88cdc823acc2c"
+      "sha256": "8d6c325813238202184570443e3ccb72be3e0f38d722130be52783f227d60a52",
+      "size": 6796,
+      "normalized_sha256": "8d6c325813238202184570443e3ccb72be3e0f38d722130be52783f227d60a52"
     },
     "ohos/location-native/src/main/module.json5": {
       "role": "index",
@@ -382,9 +382,9 @@
     },
     "ohos/tests/location.test.cjs": {
       "role": "index",
-      "sha256": "229db41bb01ff9e2c13ca728e449177154e3a5c20cee05cab1b32b53a896411f",
-      "size": 8106,
-      "normalized_sha256": "229db41bb01ff9e2c13ca728e449177154e3a5c20cee05cab1b32b53a896411f"
+      "sha256": "c36c2f625e804fb6f3446c1f48ab6038ebf9e7e8b61252cdbfee110a90e3369e",
+      "size": 8444,
+      "normalized_sha256": "c36c2f625e804fb6f3446c1f48ab6038ebf9e7e8b61252cdbfee110a90e3369e"
     },
     "release-pack.py": {
       "role": "index",

@@ -17,7 +17,15 @@ const geoLocationManager = {
 const moduleExports = {};
 vm.runInNewContext(ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText,
   {exports: moduleExports, require: (name) => name === '@kit.LocationKit' ? {geoLocationManager} : {
-    abilityAccessCtrl: {createAtManager: () => ({getSelfPermissionStatus: () => granted ? 1 : 0}), PermissionStatus: {GRANTED: 1}}
+    bundleManager: { BundleFlag: { GET_BUNDLE_INFO_WITH_APPLICATION: 1 }, getBundleInfoForSelfSync: flag => {
+      assert.equal(flag, 1);
+      return { appInfo: { accessTokenId: 123 } };
+    }},
+    abilityAccessCtrl: { createAtManager: () => ({ checkAccessTokenSync: (token, name) => {
+      assert.equal(token, 123);
+      assert.equal(name, 'ohos.permission.APPROXIMATELY_LOCATION');
+      return granted ? 0 : -1;
+    }}), GrantStatus: { PERMISSION_GRANTED: 0 }}
   }, setTimeout, clearTimeout, Date, Number, Error});
 (async () => {
   const {LocationClient, LocationOptions} = moduleExports;

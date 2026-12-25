@@ -1,4 +1,4 @@
-import { abilityAccessCtrl } from '@kit.AbilityKit';
+import { abilityAccessCtrl, bundleManager } from '@kit.AbilityKit';
 import { geoLocationManager } from '@kit.LocationKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -56,6 +56,12 @@ export class LocationClient {
   private readonly access = abilityAccessCtrl.createAtManager();
   private cached: LocationFix | undefined;
 
+  private hasLocationPermission(): boolean {
+    const info = bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION);
+    return this.access.checkAccessTokenSync(info.appInfo.accessTokenId, 'ohos.permission.APPROXIMATELY_LOCATION') ===
+      abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED;
+  }
+
   /**
    * UIAbility 主线程调用；先读权限/服务，再复用合格缓存或监听新读数。
    * @param options 等待期限、缓存年龄及兼容选项，默认 LocationOptions；无效输入在启动监听前抛错。
@@ -94,7 +100,7 @@ export class LocationClient {
       };
       cancel = () => finish({ status: 'cancelled' });
       try {
-        if (this.access.getSelfPermissionStatus('ohos.permission.APPROXIMATELY_LOCATION') !== abilityAccessCtrl.PermissionStatus.GRANTED) {
+        if (!this.hasLocationPermission()) {
           finish({ status: 'permission_missing' }); return;
         }
         if (!geoLocationManager.isLocationEnabled()) { finish({ status: 'service_disabled' }); return; }
@@ -118,7 +124,7 @@ export class LocationClient {
         }
         timer = setTimeout(() => {
           try {
-            if (this.access.getSelfPermissionStatus('ohos.permission.APPROXIMATELY_LOCATION') !== abilityAccessCtrl.PermissionStatus.GRANTED) {
+            if (!this.hasLocationPermission()) {
               finish({ status: 'permission_missing' });
             } else {
               finish({ status: geoLocationManager.isLocationEnabled() ? 'timed_out' : 'service_disabled' });
